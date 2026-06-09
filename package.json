@@ -1,0 +1,14 @@
+{
+  "name": "buildtogether",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Production-grade SaaS app for project discovery, teammate matching, and real-time collaboration.",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "seed": "npm run seed --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
