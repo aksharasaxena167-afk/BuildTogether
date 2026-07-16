@@ -68,7 +68,7 @@ export const LandingPage = () => (
     <section className="section pb-20">
       <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-center">
         <p className="text-lg font-semibold">“BuildTogether feels like GitHub, Discord, and a focused PM tool agreed to cooperate.”</p>
-        <p className="mt-3 text-sm text-slate-500">Aarav, hackathon organizer</p>
+        <p className="mt-3 text-sm text-slate-500">Akshara Saxena</p>
       </div>
     </section>
   </main>
