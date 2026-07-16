@@ -1,110 +1,192 @@
-# BuildTogether
+# BuildTogether – Dockerized Full Stack Collaboration Platform
 
-BuildTogether is a full-stack SaaS application for students and developers to discover projects, find teammates, manage project workspaces, and collaborate in real time.
+## Cloud Computing Internship Project
 
-## Stack
+### Project Title
+**Dockerized Web App Deployment Using Docker**
 
-- Frontend: React, Vite, Tailwind CSS, Redux Toolkit, React Router DOM, Axios, Framer Motion, Socket.io-client, React Hot Toast
-- Backend: Node.js, Express.js, MongoDB, Mongoose, JWT, Socket.io
-- Deployment: Vercel-ready frontend and Render-ready backend
+---
 
-## Quick Start
+## 📖 Project Overview
 
-```bash
-npm run install:all
-cp server/.env.example server/.env
-cp client/.env.example client/.env
-npm run dev
+BuildTogether is a full-stack collaboration platform designed for students and developers to discover projects, find teammates, manage project workspaces, and collaborate in real time.
+
+As part of the Cloud Computing Internship, this project has been containerized using **Docker**. The frontend and backend run inside separate Docker containers, providing a consistent and portable development environment.
+
+---
+
+## 🚀 Features
+
+- User Registration & Login (JWT Authentication)
+- Find Teammates
+- Project Discovery & Recommendations
+- Create & Manage Projects
+- Real-Time Notifications
+- Task Management
+- Real-Time Collaboration using Socket.io
+- Secure REST APIs
+- Dockerized Client & Server
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- React
+- Vite
+- Tailwind CSS
+- Redux Toolkit
+- React Router DOM
+- Axios
+- Framer Motion
+- Socket.io Client
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT Authentication
+- Socket.io
+
+### Cloud & DevOps
+- Docker
+- Docker Compose
+
+---
+
+## 📂 Project Structure
+
+```
+BuildTogether
+│
+├── client
+│   ├── Dockerfile
+│   ├── .dockerignore
+│   └── ...
+│
+├── server
+│   ├── Dockerfile
+│   ├── .dockerignore
+│   ├── .env.example
+│   └── ...
+│
+├── docker-compose.yml
+└── README.md
 ```
 
-Seed demo data:
+---
 
-```bash
-npm run seed
-```
+# ⚙️ Environment Variables
 
-Demo credentials after seeding:
-
-- `maya@buildtogether.dev` / `Password123!`
-- `leo@buildtogether.dev` / `Password123!`
-
-## Environment
-
-Backend variables live in `server/.env`:
+Create a `.env` file inside the **server** directory using the following template.
 
 ```env
 NODE_ENV=development
 PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/buildtogether
-JWT_SECRET=replace-with-a-long-random-secret
+MONGO_URI=mongodb://host.docker.internal:27017/buildtogether
+JWT_SECRET=your_jwt_secret
 JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
 ```
 
-Frontend variables live in `client/.env`:
+---
 
-```env
-VITE_API_URL=http://localhost:5000/api
-VITE_SOCKET_URL=http://localhost:5000
+# 🐳 Running with Docker
+
+## Step 1
+
+Clone the repository.
+
+```bash
+git clone <repository-url>
 ```
 
-## API Overview
+---
 
-All protected routes require `Authorization: Bearer <token>`.
+## Step 2
 
-### Auth
+Move to the project directory.
 
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/auth/me`
+```bash
+cd BuildTogether
+```
 
-### Users
+---
 
-- `GET /api/users/me`
-- `PUT /api/users/me`
-- `GET /api/users/:id`
-- `GET /api/users/recommendations/teammates`
+## Step 3
 
-### Projects
+Build and start the containers.
 
-- `GET /api/projects`
-- `POST /api/projects`
-- `GET /api/projects/recommendations`
-- `GET /api/projects/:id`
-- `PUT /api/projects/:id`
-- `DELETE /api/projects/:id`
-- `POST /api/projects/:id/apply`
-- `PATCH /api/projects/:id/applications/:applicationId`
+```bash
+docker compose up
+```
 
-### Workspace
+---
 
-- `GET /api/projects/:projectId/tasks`
-- `POST /api/projects/:projectId/tasks`
-- `PATCH /api/tasks/:id`
-- `GET /api/projects/:projectId/messages`
-- `POST /api/projects/:projectId/messages`
-- `POST /api/projects/:projectId/announcements`
+## Step 4
 
-### Notifications
+To stop the application.
 
-- `GET /api/notifications`
-- `PATCH /api/notifications/:id/read`
-- `PATCH /api/notifications/read-all`
+```bash
+docker compose down
+```
 
-## Deployment
+---
 
-### Backend on Render
+# 🌐 Application URLs
 
-1. Create a Render Web Service from this repository.
-2. Set root directory to `server`.
-3. Build command: `npm install`.
-4. Start command: `npm start`.
-5. Add `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL`, and `NODE_ENV=production`.
+Frontend
 
-### Frontend on Vercel
+```
+http://localhost:5173
+```
 
-1. Import this repository in Vercel.
-2. Set root directory to `client`.
-3. Build command: `npm run build`.
-4. Output directory: `dist`.
-5. Add `VITE_API_URL=https://your-render-app.onrender.com/api` and `VITE_SOCKET_URL=https://your-render-app.onrender.com`.
+Backend Health API
+
+```
+http://localhost:5000/health
+```
+
+---
+
+# 🐳 Docker Components
+
+This project includes:
+
+- Dockerfile for React Frontend
+- Dockerfile for Node.js Backend
+- Docker Compose Configuration
+- Containerized React Application
+- Containerized Express Server
+
+---
+
+# 📚 Cloud Computing Concepts Implemented
+
+- Docker Images
+- Docker Containers
+- Dockerfile
+- Docker Compose
+- Container Networking
+- Port Mapping
+- Environment Variables
+- Full Stack Application Containerization
+
+---
+
+# 🚀 Future Enhancements
+
+- Deploy containers on IBM Cloud
+- Containerize MongoDB using Docker
+- CI/CD Pipeline Integration
+- Kubernetes Deployment
+- Monitoring & Logging
+
+---
+
+# 👩‍💻 Author
+
+**Akshara Saxena**
+
+Cloud Computing Internship Project
