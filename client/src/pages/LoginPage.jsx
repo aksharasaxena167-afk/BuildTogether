@@ -29,6 +29,7 @@ export const LoginPage = () => {
         <div className="mt-6 space-y-4">
           <input className="input" placeholder="Email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
           <input className="input" placeholder="Password" type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+          <div className="text-right"><Link to="/forgot-password" className="text-sm text-violet-200 hover:text-white">Forgot password?</Link></div>
         </div>
         <button className="btn-primary mt-6 w-full" disabled={loading}>{loading ? "Signing in..." : "Sign in"}</button>
         <p className="mt-5 text-center text-sm text-slate-400">New here? <Link to="/register" className="text-white">Create an account</Link></p>

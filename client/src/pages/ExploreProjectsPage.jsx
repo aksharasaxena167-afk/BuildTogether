@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchProjects } from "../features/projects/projectSlice";
 import { ProjectCard } from "../components/ProjectCard";
 import { LoadingSkeleton } from "../components/LoadingSkeleton";
+import { PROJECT_CATEGORIES } from "../constants/projectCategories";
 
 export const ExploreProjectsPage = () => {
   const dispatch = useDispatch();
@@ -15,17 +16,20 @@ export const ExploreProjectsPage = () => {
   }, [dispatch, filters]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
-        <p className="text-sm font-semibold uppercase text-mint">Explore</p>
-        <h1 className="mt-2 text-4xl font-black">Find projects worth joining</h1>
+        <h2 className="section-heading">Explore projects</h2>
+        <p className="mt-1 text-sm text-slate-400">Find a project that fits your skills, interests, and energy.</p>
       </div>
-      <div className="glass grid gap-3 rounded-xl p-4 md:grid-cols-[1fr_180px_180px_150px]">
+      <div className="surface grid gap-2.5 rounded-xl p-3 md:grid-cols-[1fr_170px_170px_130px]">
         <label className="relative">
           <Search className="absolute left-3 top-3.5 text-slate-500" size={17} />
           <input className="input pl-10" placeholder="Search projects" value={filters.search} onChange={(e) => setFilters({ ...filters, search: e.target.value })} />
         </label>
-        <input className="input" placeholder="Category" value={filters.category} onChange={(e) => setFilters({ ...filters, category: e.target.value })} />
+        <label className="relative">
+          <input className="input" list="project-category-options" placeholder="Category" value={filters.category} onChange={(e) => setFilters({ ...filters, category: e.target.value })} />
+          <datalist id="project-category-options">{PROJECT_CATEGORIES.map((category) => <option key={category} value={category} />)}</datalist>
+        </label>
         <input className="input" placeholder="Tech stack" value={filters.tech} onChange={(e) => setFilters({ ...filters, tech: e.target.value })} />
         <select className="input" value={filters.sort} onChange={(e) => setFilters({ ...filters, sort: e.target.value })}>
           <option value="activity">Activity</option>
@@ -33,7 +37,7 @@ export const ExploreProjectsPage = () => {
         </select>
       </div>
       {loading ? <LoadingSkeleton rows={4} /> : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
           {items.map((project) => <ProjectCard key={project._id} project={project} />)}
         </div>
       )}

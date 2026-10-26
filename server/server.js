@@ -4,6 +4,8 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import http from "http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import morgan from "morgan";
 import rateLimit from "express-rate-limit";
 import { Server } from "socket.io";
@@ -13,9 +15,12 @@ import authRoutes from "./routes/authRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import projectRoutes from "./routes/projectRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import directMessageRoutes from "./routes/directMessageRoutes.js";
+import communityRoutes from "./routes/communityRoutes.js";
 import { configureSockets } from "./sockets/socketHandler.js";
 
 const app = express();
+const serverRoot = path.dirname(fileURLToPath(import.meta.url));
 const server = http.createServer(app);
 const allowedOrigin = process.env.CLIENT_URL || "http://localhost:5173";
 
@@ -33,6 +38,7 @@ app.use(helmet());
 app.use(cors({ origin: allowedOrigin, credentials: true }));
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
+app.use("/uploads", express.static(path.join(serverRoot, "uploads")));
 app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"));
 app.use(
   "/api",
@@ -53,6 +59,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/conversations", directMessageRoutes);
+app.use("/api/community", communityRoutes);
 app.use(notFound);
 app.use(errorHandler);
 

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
 import { applyToProject, fetchProject, reviewApplication } from "../features/projects/projectSlice";
+import { assetUrl } from "../api/axios";
 
 export const ProjectDetailsPage = () => {
   const { id } = useParams();
@@ -37,11 +38,12 @@ export const ProjectDetailsPage = () => {
   return (
     <div className="space-y-6">
       <div className="glass rounded-2xl p-6">
+        {project.coverImage && <img src={assetUrl(project.coverImage)} alt="" className="mb-6 h-48 w-full rounded-xl object-cover" />}
         <div className="flex flex-col justify-between gap-5 md:flex-row">
           <div>
-            <p className="text-sm font-semibold uppercase text-mint">{project.category}</p>
-            <h1 className="mt-2 text-4xl font-black">{project.title}</h1>
-            <p className="mt-4 max-w-3xl leading-7 text-slate-300">{project.description}</p>
+            <p className="text-xs font-medium text-brand">{project.category}</p>
+            <h1 className="page-title mt-2">{project.title}</h1>
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-300">{project.description}</p>
           </div>
           <div className="flex flex-col gap-3">
             {isMember && <Link to={`/projects/${project._id}/workspace`} className="btn-primary">Open workspace</Link>}

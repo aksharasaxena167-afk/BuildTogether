@@ -6,6 +6,7 @@ import { AppError } from "../utils/AppError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { recommendProjectsForUser } from "../services/matchingService.js";
 import { createNotification } from "../services/notificationService.js";
+import { removeStoredImages } from "../middleware/imageUpload.js";
 
 export const projectValidation = [
   body("title").trim().isLength({ min: 3, max: 120 }),
@@ -57,6 +58,23 @@ export const createProject = asyncHandler(async (req, res) => {
   res.status(201).json({ project });
 });
 
+export const uploadProjectCover = asyncHandler(async (req, res) => {
+  if (!req.file) throw new AppError("Choose a JPG, PNG, or WebP cover image", 422);
+  res.status(201).json({ coverImage: `/uploads/covers/${req.file.filename}` });
+});
+
+export const updateProjectCover = asyncHandler(async (req, res) => {
+  const project = await Project.findById(req.params.id);
+  if (!project) throw new AppError("Project not found", 404);
+  if (!project.owner.equals(req.user._id)) throw new AppError("Only the owner can update this project", 403);
+  if (!req.file && req.body.remove !== "true") throw new AppError("Choose a cover image or remove the current cover", 422);
+  const previousCover = project.coverImage;
+  project.coverImage = req.body.remove === "true" ? "" : `/uploads/covers/${req.file.filename}`;
+  await project.save();
+  if (previousCover && previousCover !== project.coverImage) await removeStoredImages([previousCover], "covers");
+  res.json({ project });
+});
+
 export const getProject = asyncHandler(async (req, res) => {
   const project = await Project.findById(req.params.id)
     .populate("owner", "name avatar bio skills github linkedin")
@@ -88,6 +106,7 @@ export const deleteProject = asyncHandler(async (req, res) => {
 
   await Project.deleteOne({ _id: project._id });
   await Application.deleteMany({ project: project._id });
+  if (project.coverImage) await removeStoredImages([project.coverImage], "covers");
   res.status(204).send();
 });
 
@@ -98,6 +117,9 @@ export const applyToProject = asyncHandler(async (req, res) => {
     throw new AppError("You are already a member", 409);
   }
 
+  const existingApplication = await Application.findOne({ applicant: req.user._id, project: project._id });
+  if (existingApplication) throw new AppError("You have already applied to this project", 409);
+
   const application = await Application.create({
     applicant: req.user._id,
     project: project._id,
@@ -107,10 +129,13 @@ export const applyToProject = asyncHandler(async (req, res) => {
 
   await createNotification({
     io: req.io,
+    // The owner is read from the project record, never inferred from the requester.
     recipient: project.owner,
     type: "application",
     message: `${req.user.name} applied to join ${project.title}`,
-    project: project._id
+    project: project._id,
+    application: application._id,
+    actor: req.user._id
   });
 
   res.status(201).json({ application });

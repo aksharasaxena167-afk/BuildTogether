@@ -1,34 +1,41 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Users } from "lucide-react";
+import { assetUrl } from "../api/axios";
 
-export const ProjectCard = ({ project }) => (
-  <motion.div
+const MotionLink = motion(Link);
+
+export const ProjectCard = ({ project, role }) => (
+  <MotionLink
+    to={`/projects/${project._id}`}
     whileHover={{ y: -4 }}
-    className="glass flex h-full flex-col rounded-xl p-5 transition"
+    className="glass flex h-full flex-col rounded-xl p-5 transition hover:border-brand/30 hover:bg-white/[0.04]"
   >
+    {project.coverImage && <img src={assetUrl(project.coverImage)} alt="" className="-mx-5 -mt-5 mb-5 h-32 w-[calc(100%+2.5rem)] rounded-t-xl object-cover" />}
     <div className="flex items-start justify-between gap-3">
       <div>
-        <p className="text-xs font-semibold uppercase text-mint">{project.category}</p>
-        <h3 className="mt-2 text-xl font-bold text-white">{project.title}</h3>
+        <p className="text-xs font-medium text-brand">{project.category}</p>
+        <h3 className="card-title mt-1">{project.title}</h3>
       </div>
-      <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300">{project.status}</span>
+      <div className="flex flex-col items-end gap-1"><span className={project.status === "Recruiting" ? "status-badge" : "rounded-full border border-white/[0.1] px-2.5 py-1 text-xs text-slate-400"}>{project.status}</span>{role && <span className="meta text-mint">{role}</span>}</div>
     </div>
-    <p className="mt-4 line-clamp-3 text-sm leading-6 text-slate-400">{project.description}</p>
-    <div className="mt-5 flex flex-wrap gap-2">
+    <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-400">{project.description}</p>
+    <div className="mt-3 flex flex-wrap gap-2 meta"><span>{project.difficulty || "Intermediate"}</span>{project.owner?.name && <span>· {project.owner.name}</span>}</div>
+    <div className="mt-4 flex flex-wrap gap-2">
       {project.techStack?.slice(0, 5).map((tech) => (
-        <span key={tech} className="rounded-md bg-white/10 px-2.5 py-1 text-xs text-slate-200">
+        <span key={tech} className="tag">
           {tech}
         </span>
       ))}
     </div>
-    <div className="mt-auto flex items-center justify-between pt-6 text-sm text-slate-400">
+    {!!project.requiredRoles?.length && <p className="mt-3 line-clamp-1 meta text-slate-400">Seeking {project.requiredRoles.slice(0, 2).join(" · ")}</p>}
+    <div className="mt-auto flex items-center justify-between pt-5 meta">
       <span className="inline-flex items-center gap-2">
         <Users size={16} /> {project.members?.length || 0} members
       </span>
-      <Link className="inline-flex items-center gap-1 font-semibold text-white hover:text-mint" to={`/projects/${project._id}`}>
-        Open <ArrowUpRight size={16} />
-      </Link>
+      <span className="inline-flex items-center gap-1 font-medium text-slate-200 hover:text-white">
+        View project <ArrowUpRight size={15} />
+      </span>
     </div>
-  </motion.div>
+  </MotionLink>
 );

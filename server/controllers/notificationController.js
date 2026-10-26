@@ -2,7 +2,7 @@ import { Notification } from "../models/Notification.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
 export const listNotifications = asyncHandler(async (req, res) => {
-  const notifications = await Notification.find({ recipient: req.user._id }).sort({ createdAt: -1 }).limit(50);
+  const notifications = await Notification.find({ recipient: req.user._id }).populate("actor", "name avatar").sort({ createdAt: -1 }).limit(50);
   res.json({ notifications });
 });
 

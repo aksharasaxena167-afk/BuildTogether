@@ -14,6 +14,13 @@ export const taskValidation = [
   body("status").optional().isIn(["Backlog", "In Progress", "Review", "Done"])
 ];
 
+export const taskUpdateValidation = [
+  body("title").optional().trim().notEmpty().isLength({ max: 120 }),
+  body("description").optional().isString().isLength({ max: 1000 }),
+  body("assignedTo").optional().isMongoId(),
+  body("status").optional().isIn(["Backlog", "In Progress", "Review", "Done"])
+];
+
 const assertMember = async (projectId, userId) => {
   const project = await Project.findById(projectId);
   if (!project) throw new AppError("Project not found", 404);
@@ -25,7 +32,11 @@ const assertMember = async (projectId, userId) => {
 
 export const listTasks = asyncHandler(async (req, res) => {
   await assertMember(req.params.projectId, req.user._id);
-  const tasks = await Task.find({ project: req.params.projectId }).populate("assignedTo", "name avatar").sort({ createdAt: -1 });
+  const tasks = await Task.find({ project: req.params.projectId }).populate("assignedTo", "name avatar").sort({ createdAt: -1 }).lean();
+  const validStatuses = new Set(["Backlog", "In Progress", "Review", "Done"]);
+  tasks.forEach((task) => {
+    if (!validStatuses.has(task.status)) task.status = "Backlog";
+  });
   res.json({ tasks });
 });
 
@@ -53,7 +64,12 @@ export const updateTask = asyncHandler(async (req, res) => {
   await assertMember(task.project, req.user._id);
 
   const previousStatus = task.status;
-  Object.assign(task, req.body);
+  const updates = {};
+  ["title", "description", "assignedTo", "status"].forEach((field) => {
+    if (req.body[field] !== undefined) updates[field] = req.body[field];
+  });
+  Object.assign(task, updates);
+  if (!["Backlog", "In Progress", "Review", "Done"].includes(task.status)) task.status = "Backlog";
   if (task.status === "Done" && previousStatus !== "Done") {
     task.completedAt = new Date();
     await User.findByIdAndUpdate(req.user._id, { $inc: { "contributionStats.tasksCompleted": 1 } });

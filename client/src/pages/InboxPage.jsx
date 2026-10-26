@@ -1,0 +1,4 @@
+import { MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { EmptyState } from "../components/EmptyState";
+export const InboxPage = () => <div className="mx-auto max-w-4xl space-y-6"><div><p className="eyebrow">Inbox</p><h1 className="page-title">Your conversations.</h1><p className="mt-2 text-slate-400">Private messaging will live here when the conversation API is enabled.</p></div><div className="glass rounded-2xl p-6"><div className="mx-auto max-w-md"><EmptyState title="No private conversations yet" description="The current real-time chat is scoped to project workspaces, so it remains available inside each project rather than being duplicated here." action={<Link to="/explore" className="btn-primary"><MessageCircle size={16} /> Browse projects</Link>} /></div></div></div>;

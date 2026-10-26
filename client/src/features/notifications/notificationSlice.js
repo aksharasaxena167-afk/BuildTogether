@@ -10,6 +10,11 @@ export const markAllRead = createAsyncThunk("notifications/readAll", async () =>
   await api.patch("/notifications/read-all");
 });
 
+export const markNotificationRead = createAsyncThunk("notifications/read", async (notificationId) => {
+  const { data } = await api.patch(`/notifications/${notificationId}/read`);
+  return data.notification;
+});
+
 const notificationSlice = createSlice({
   name: "notifications",
   initialState: { items: [], loading: false },
@@ -25,6 +30,10 @@ const notificationSlice = createSlice({
       })
       .addCase(markAllRead.fulfilled, (state) => {
         state.items = state.items.map((item) => ({ ...item, read: true }));
+      })
+      .addCase(markNotificationRead.fulfilled, (state, action) => {
+        const item = state.items.find((notification) => notification._id === action.payload?._id);
+        if (item) item.read = true;
       });
   }
 });

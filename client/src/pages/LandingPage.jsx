@@ -1,75 +1,57 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Check, Compass, GitBranch, Handshake, Layers3, MessageCircle, Sparkles, Target, UsersRound, Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ArrowRight, MessagesSquare, Sparkles, UsersRound } from "lucide-react";
 
 const features = [
-  ["Find the right project", "Search by stack, role, category, difficulty, and activity signal."],
-  ["Build with a real team", "Apply, accept teammates, manage members, and keep every workspace moving."],
-  ["Collaborate live", "Project chat, typing, online users, tasks, announcements, and notifications."]
+  { icon: Compass, title: "Discover projects", text: "Explore ideas by category, stack, difficulty, and activity so you can find a project that fits your energy." },
+  { icon: UsersRound, title: "Meet your people", text: "Share your skills and find teammates who bring the missing perspective, craft, or momentum to the table." },
+  { icon: Workflow, title: "Work in the open", text: "Apply to projects, manage members, and turn a promising idea into a focused team effort." },
+  { icon: MessageCircle, title: "Stay in sync", text: "Keep project conversations, notifications, tasks, and announcements together in one workspace." }
 ];
 
-export const LandingPage = () => (
-  <main>
-    <section className="section grid min-h-[calc(100vh-5rem)] items-center gap-10 py-12 lg:grid-cols-[1.05fr_.95fr]">
-      <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-sm text-slate-300">
-          <Sparkles size={15} /> Ship serious side projects with serious collaborators
-        </div>
-        <h1 className="mt-6 max-w-4xl text-5xl font-black leading-tight tracking-tight text-white md:text-7xl">
-          BuildTogether
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-          A founder-grade collaboration layer for students, developers, and hackathon teams moving from idea to launched proof.
-        </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link to="/register" className="btn-primary">
-            Create your workspace <ArrowRight size={17} />
-          </Link>
-          <Link to="/login" className="btn-ghost">I already have a team</Link>
-        </div>
-      </motion.div>
-      <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="glass rounded-2xl p-5">
-        <div className="rounded-xl border border-white/10 bg-panel p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-slate-300">OpenStudy Rooms</span>
-            <span className="rounded-full bg-mint/15 px-3 py-1 text-xs text-mint">Recruiting</span>
-          </div>
-          <div className="mt-5 grid gap-3">
-            {["Realtime presence", "Task board", "Demo polish"].map((task, index) => (
-              <div key={task} className="flex items-center justify-between rounded-lg bg-white/[0.06] p-4">
-                <span className="text-sm text-slate-200">{task}</span>
-                <span className="text-xs text-slate-500">Sprint {index + 1}</span>
-              </div>
-            ))}
-          </div>
-          <div className="mt-5 flex gap-3">
-            <div className="flex-1 rounded-xl bg-brand/15 p-4">
-              <UsersRound className="text-brand" />
-              <p className="mt-3 text-2xl font-bold">12k+</p>
-              <p className="text-sm text-slate-400">matches scored</p>
-            </div>
-            <div className="flex-1 rounded-xl bg-mint/15 p-4">
-              <MessagesSquare className="text-mint" />
-              <p className="mt-3 text-2xl font-bold">Live</p>
-              <p className="text-sm text-slate-400">team rooms</p>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-    </section>
-    <section className="section grid gap-4 pb-16 md:grid-cols-3">
-      {features.map(([title, description]) => (
-        <div key={title} className="glass rounded-xl p-6">
-          <h3 className="text-lg font-bold">{title}</h3>
-          <p className="mt-3 text-sm leading-6 text-slate-400">{description}</p>
-        </div>
-      ))}
-    </section>
-    <section className="section pb-20">
-      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 text-center">
-        <p className="text-lg font-semibold">“BuildTogether feels like GitHub, Discord, and a focused PM tool agreed to cooperate.”</p>
-        <p className="mt-3 text-sm text-slate-500">Akshara Saxena</p>
-      </div>
-    </section>
-  </main>
-);
+const heroSlides = [
+  { src: "/hero-collaborate.svg", eyebrow: "Find your people", title: "Find collaborators who get the idea.", text: "Bring the skills your project needs into one shared space." },
+  { src: "/hero-build.svg", eyebrow: "Build together", title: "Turn momentum into something real.", text: "Keep tasks, conversations, and team energy moving in the same direction." },
+  { src: "/hero-showcase.svg", eyebrow: "Show the work", title: "Make the finished project shine.", text: "Share the progress and outcomes your team can be proud of." }
+];
+
+const LegacyHeroCarousel = () => {
+  const [active, setActive] = useState(0);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % heroSlides.length), 4500);
+    return () => window.clearInterval(timer);
+  }, []);
+  useEffect(() => setFailed(false), [active]);
+  const slide = heroSlides[active];
+  const select = (index) => setActive((index + heroSlides.length) % heroSlides.length);
+  return <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-panel shadow-glow">
+    <div className="relative aspect-[4/3] min-h-[350px]">
+      {failed ? <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-[#21194d] via-[#151638] to-[#073c42] p-8 text-center"><div><Sparkles className="mx-auto text-mint" size={30} /><p className="mt-4 text-xl font-bold text-white">BuildTogether projects</p><p className="mt-2 text-sm text-slate-300">Find a team, make progress, and share what you ship.</p></div></div> : <img src={slide.src} alt={slide.title} onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500" />}
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#080a1d] via-[#080a1d]/85 to-transparent px-6 pb-6 pt-20 sm:px-8"><p className="text-xs font-bold uppercase tracking-[.2em] text-mint">{slide.eyebrow}</p><h2 className="mt-2 max-w-md text-2xl font-bold text-white sm:text-3xl">{slide.title}</h2><p className="mt-2 max-w-md text-sm leading-6 text-slate-300">{slide.text}</p></div>
+      <button type="button" aria-label="Previous slide" onClick={() => select(active - 1)} className="icon-button absolute left-4 top-4 bg-ink/60 backdrop-blur"><ArrowLeft size={17} /></button><button type="button" aria-label="Next slide" onClick={() => select(active + 1)} className="icon-button absolute right-4 top-4 bg-ink/60 backdrop-blur"><ArrowRight size={17} /></button>
+    </div>
+    <div className="flex items-center justify-center gap-2 border-t border-white/10 bg-ink/40 px-4 py-4" role="tablist" aria-label="Hero slides">{heroSlides.map((item, index) => <button type="button" key={item.src} role="tab" aria-label={`Show slide ${index + 1}`} aria-selected={index === active} onClick={() => select(index)} className={`h-2 rounded-full transition-all ${index === active ? "w-8 bg-mint" : "w-2 bg-white/30 hover:bg-white/60"}`} />)}</div>
+  </div>;
+};
+
+const ArchitectureNode = ({ icon: Icon, title, description, tone = "brand", className = "" }) => <div className={`relative z-10 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_14px_30px_rgba(15,23,42,.08)] ${className}`}><div className={`grid h-10 w-10 place-items-center rounded-xl ${tone === "mint" ? "bg-mint/15 text-emerald-600" : "bg-brand/10 text-brand"}`}><Icon size={20} /></div><p className="mt-3 text-sm font-bold text-slate-900">{title}</p><p className="mt-1 text-xs leading-5 text-slate-500">{description}</p></div>;
+
+const HeroCarousel = () => <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_24px_60px_rgba(15,23,42,.09)] sm:p-7"><div className="mb-5 flex items-center justify-between"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-brand">Collaboration architecture</p><p className="mt-1 text-sm text-slate-500">People, projects, and outcomes in one flow</p></div><div className="grid h-9 w-9 place-items-center rounded-full bg-mint/15 text-emerald-600"><GitBranch size={18} /></div></div><div className="relative grid min-h-[410px] grid-cols-2 items-center gap-4 sm:min-h-[430px] sm:grid-cols-[1fr_1.1fr_1fr]"><svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 700 430" preserveAspectRatio="none" aria-hidden="true"><path d="M120 88 C230 88 250 185 350 210 S470 110 580 88 M120 342 C230 342 250 245 350 220 S470 320 580 342 M120 88 C215 88 245 110 350 210 M120 342 C215 342 245 320 350 220" fill="none" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="5 7" /><circle cx="350" cy="215" r="58" fill="#f5f3ff" stroke="#c4b5fd" strokeWidth="2" /></svg><ArchitectureNode icon={UsersRound} title="Developers" description="Skills and perspectives" tone="mint" className="col-start-1 row-start-1" /><ArchitectureNode icon={Layers3} title="Projects" description="Ideas worth building" className="col-start-1 row-start-2" /><div className="relative z-10 col-span-2 row-span-2 grid place-items-center sm:col-start-2 sm:col-span-1 sm:row-start-1 sm:row-span-2"><div className="grid h-28 w-28 place-items-center rounded-3xl border border-brand/25 bg-white text-center shadow-[0_12px_30px_rgba(124,92,255,.14)] sm:h-32 sm:w-32"><div><div className="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-mint text-sm font-black text-white">BT</div><p className="mt-2 text-xs font-bold text-slate-900">BuildTogether</p><p className="mt-1 text-[10px] text-slate-500">Connect & build</p></div></div></div><ArchitectureNode icon={Handshake} title="Teamwork" description="Shared momentum" tone="mint" className="col-start-2 row-start-1 sm:col-start-3" /><ArchitectureNode icon={Target} title="Outcomes" description="Work you can share" className="col-start-2 row-start-2 sm:col-start-3" /></div><div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500"><span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-brand" />Discover</span><span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-mint" />Collaborate</span><span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-slate-300" />Share progress</span></div></div>;
+
+export const LandingPage = () => <main className="landing-page">
+  <section className="section grid min-h-[calc(100vh-5rem)] items-center gap-14 py-16 lg:grid-cols-[1.04fr_.96fr] lg:py-24">
+    <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}>
+      <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1.5 text-sm text-violet-200"><Sparkles size={15} /> Build better, together</div>
+      <h1 className="mt-7 max-w-3xl text-5xl font-black leading-[1.05] tracking-tight text-white md:text-7xl">Find your team.<br /><span className="bg-gradient-to-r from-violet-300 via-brand to-mint bg-clip-text text-transparent">Build what matters.</span></h1>
+      <p className="mt-7 max-w-xl text-lg leading-8 text-slate-300">BuildTogether helps students and developers discover projects, find the right collaborators, and turn ideas into work they are proud to share.</p>
+      <div className="mt-9 flex flex-col gap-3 sm:flex-row"><Link to="/register" className="btn-primary px-6 py-3">Start building <ArrowRight size={17} /></Link><Link to="/login" className="btn-ghost px-6 py-3">Sign in to your workspace</Link></div>
+      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-400"><span className="flex items-center gap-2"><Check size={15} className="text-mint" /> Skills-based discovery</span><span className="flex items-center gap-2"><Check size={15} className="text-mint" /> Real team workspaces</span></div>
+    </motion.div>
+    <motion.div initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} className="relative"><div className="landing-visual-glow" /><div className="relative"><HeroCarousel /></div></motion.div>
+  </section>
+  <section id="features" className="section scroll-mt-24 py-20"><div className="max-w-2xl"><p className="text-sm font-semibold uppercase tracking-[.2em] text-mint">One place to make progress</p><h2 className="mt-4 text-3xl font-bold text-white md:text-5xl">From “I have an idea” to “we shipped it.”</h2></div><div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{features.map(({ icon: Icon, title, text }) => <div key={title} className="glass rounded-2xl p-6"><div className="grid h-11 w-11 place-items-center rounded-xl bg-brand/15 text-brand"><Icon size={21} /></div><h3 className="mt-5 text-lg font-bold text-white">{title}</h3><p className="mt-3 text-sm leading-6 text-slate-400">{text}</p></div>)}</div></section>
+  <section className="border-y border-white/10 bg-white/[.025] py-20"><div className="section grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-center"><div><p className="text-sm font-semibold uppercase tracking-[.2em] text-brand">How it works</p><h2 className="mt-4 text-3xl font-bold text-white md:text-5xl">A clearer path to your next build.</h2><p className="mt-5 leading-7 text-slate-400">Good projects move faster when the right people can find each other and stay aligned.</p></div><div className="grid gap-4">{[["01", "Create your profile", "Add the skills and interests you want to bring to a team."], ["02", "Explore and apply", "Browse projects, find a fit, and send an application to join."], ["03", "Build in your workspace", "Coordinate with your team using tasks, chat, notifications, and project updates."]].map(([number, title, text]) => <div key={number} className="flex gap-5 rounded-2xl border border-white/10 bg-panel/60 p-5"><span className="text-sm font-bold text-mint">{number}</span><div><h3 className="font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-400">{text}</p></div></div>)}</div></div></section>
+  <section className="section py-20"><div className="rounded-3xl border border-brand/25 bg-gradient-to-br from-brand/15 via-white/[.04] to-mint/10 p-8 text-center sm:p-14"><p className="text-sm font-semibold uppercase tracking-[.2em] text-violet-200">Your next collaboration starts here</p><h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold text-white md:text-5xl">Bring the idea. Find the people.</h2><p className="mx-auto mt-5 max-w-xl text-slate-300">Whether you are looking for a teammate or a project to join, BuildTogether makes the first step easy.</p><div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Link to="/register" className="btn-primary">Create your account <ArrowRight size={17} /></Link><Link to="/login" className="btn-ghost">Explore your workspace</Link></div></div></section>
+</main>;

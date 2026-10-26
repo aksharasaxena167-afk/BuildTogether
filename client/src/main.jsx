@@ -7,6 +7,9 @@ import { store } from "./app/store";
 import { router } from "./routes/router";
 import "./styles.css";
 
+const initialTheme = localStorage.getItem("buildtogether_theme") || "dark";
+document.documentElement.classList.toggle("theme-light", initialTheme === "light");
+
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Provider store={store}>

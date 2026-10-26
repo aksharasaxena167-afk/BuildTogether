@@ -1,0 +1,11 @@
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight, HelpCircle, MessageCircle, Rocket, Sparkles, Users } from "lucide-react";
+import { CommunityComposer, POST_TYPES } from "../components/CommunityComposer";
+
+export const CreateCommunityPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedType = searchParams.get("type") || "progress_update";
+  const choose = (type) => setSearchParams({ type });
+  const cards = [["project_announcement", Rocket, "Project announcement", "Introduce an existing project to the community."], ["progress_update", Sparkles, "Progress update", "Share completed work, blockers, or next steps."], ["collaboration_request", Users, "Request collaborators", "Tell builders which roles and skills your project needs."], ["question", HelpCircle, "Ask a question", "Get help with a technical or project challenge."]];
+  return <div className="mx-auto max-w-4xl space-y-6"><div><p className="eyebrow">Create</p><h1 className="page-title">Share what you’re building.</h1><p className="mt-2 text-slate-400">Publish to the same community feed from any of these entry points.</p></div><div className="grid gap-3 sm:grid-cols-2">{cards.map(([type, Icon, title, description]) => <button type="button" key={type} onClick={() => choose(type)} className={`rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 hover:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand ${selectedType === type ? "border-brand bg-brand/10" : "border-white/10 bg-white/[0.03]"}`}><div className="icon-tile"><Icon size={18} /></div><h2 className="mt-4 font-bold">{title}</h2><p className="mt-1 text-sm text-slate-400">{description}</p></button>)}</div><CommunityComposer initialType={POST_TYPES.some(([type]) => type === selectedType) ? selectedType : "progress_update"} onPublished={() => setSearchParams({ type: selectedType })} /><div className="flex flex-wrap gap-3 text-sm"><Link to="/projects/new" className="btn-ghost"><Rocket size={16} /> Create a new project</Link><Link to="/network" className="btn-ghost"><MessageCircle size={16} /> Meet collaborators</Link><Link to="/explore" className="btn-ghost"><ArrowRight size={16} /> Explore projects</Link></div></div>;
+};

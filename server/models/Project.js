@@ -16,6 +16,7 @@ const projectSchema = new mongoose.Schema(
     category: { type: String, required: true, trim: true },
     techStack: [{ type: String, trim: true }],
     requiredRoles: [{ type: String, trim: true }],
+    coverImage: { type: String, default: "", maxlength: 500 },
     difficulty: { type: String, enum: ["Beginner", "Intermediate", "Advanced"], default: "Intermediate" },
     status: { type: String, enum: ["Recruiting", "Building", "Launched", "Paused"], default: "Recruiting" },
     members: [memberSchema],

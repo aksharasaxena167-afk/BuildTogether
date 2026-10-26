@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Building projects together</title><desc id="desc">Abstract project board with tasks and collaborators.</desc>
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#221445"/><stop offset="1" stop-color="#073d43"/></linearGradient><linearGradient id="card" x1="0" x2="1"><stop stop-color="#8b6cff"/><stop offset="1" stop-color="#42e0aa"/></linearGradient></defs>
+  <rect width="1200" height="760" rx="36" fill="url(#bg)"/><circle cx="1010" cy="130" r="180" fill="#42e0aa" opacity=".14"/><circle cx="140" cy="650" r="210" fill="#8b6cff" opacity=".18"/>
+  <rect x="140" y="125" width="920" height="510" rx="28" fill="#11102d" stroke="#ffffff" stroke-opacity=".18" stroke-width="4"/><rect x="140" y="125" width="920" height="74" rx="28" fill="#211a4d"/><circle cx="184" cy="162" r="11" fill="#ff7b9d"/><circle cx="220" cy="162" r="11" fill="#ffd166"/><circle cx="256" cy="162" r="11" fill="#42e0aa"/><rect x="320" y="150" width="220" height="22" rx="11" fill="#fff" opacity=".82"/>
+  <g fill="#1b1840" stroke="#ffffff" stroke-opacity=".12" stroke-width="3"><rect x="185" y="240" width="250" height="330" rx="18"/><rect x="475" y="240" width="250" height="330" rx="18"/><rect x="765" y="240" width="250" height="330" rx="18"/></g>
+  <g fill="#9d94d8"><rect x="215" y="275" width="120" height="14" rx="7"/><rect x="505" y="275" width="120" height="14" rx="7"/><rect x="795" y="275" width="120" height="14" rx="7"/></g>
+  <g fill="url(#card)"><rect x="215" y="325" width="190" height="66" rx="14"/><rect x="215" y="415" width="150" height="66" rx="14"/><rect x="505" y="325" width="190" height="66" rx="14"/><rect x="795" y="325" width="190" height="66" rx="14"/><rect x="795" y="415" width="175" height="66" rx="14"/></g>
+  <g fill="#fff" opacity=".75"><rect x="235" y="347" width="110" height="9" rx="4"/><rect x="235" y="437" width="80" height="9" rx="4"/><rect x="525" y="347" width="120" height="9" rx="4"/><rect x="815" y="347" width="105" height="9" rx="4"/><rect x="815" y="437" width="90" height="9" rx="4"/></g>
+</svg>
